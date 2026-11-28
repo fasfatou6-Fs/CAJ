@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block titre %}{{ dossier.titre }}{% endblock %}
+{% block contenu %}
+<a href="{% url 'dossiers:liste' %}" class="btn btn-link ps-0 mb-2">&larr; Mes dossiers</a>
+<div class="card mb-4"><div class="card-body d-flex justify-content-between align-items-start flex-wrap gap-3">
+  <div>
+    <h1 class="h3 mb-1">{{ dossier.titre }}</h1>
+    <span class="badge text-bg-secondary">{{ dossier.get_domaine_display }}</span>
+    <small class="text-muted ms-2">Créé le {{ dossier.date_creation|date:"d/m/Y" }}</small>
+    <p class="text-muted mt-2 mb-0">{{ dossier.resume|default:"Aucun résumé renseigné." }}</p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <a class="btn btn-outline-secondary" href="{% url 'analyses:comparaison' dossier.pk %}"><i class="bi bi-columns-gap me-1"></i>Comparer</a>
+    {% if analyse %}<a class="btn btn-outline-danger" target="_blank" href="{% url 'analyses:rapport' dossier.pk %}"><i class="bi bi-file-earmark-pdf me-1"></i>Rapport PDF</a>{% endif %}
+    <form method="post" action="{% url 'analyses:lancer' dossier.pk %}">{% csrf_token %}
+      <button class="btn btn-gold" {% if not documents %}disabled{% endif %}><i class="bi bi-lightning-charge me-1"></i>{% if analyse %}Relancer l'analyse{% else %}Lancer l'analyse{% endif %}</button>
+    </form>
+  </div>
+</div></div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card mb-4"><div class="card-body">
+      <h2 class="h6 mb-3">Ajouter des pièces</h2>
+      <form method="post" enctype="multipart/form-data">{% csrf_token %}
+        <select name="type_document" class="form-select mb-2">
+          <option value="autre">Type : reconnaissance automatique</option>
+          {% for code, libelle in types_doc %}{% if code != 'autre' %}<option value="{{ code }}">{{ libelle }}</option>{% endif %}{% endfor %}
+        </select>
+        <input type="file" name="fichiers" class="form-control mb-2" accept=".pdf,.docx" multiple required>
+        <button class="btn btn-navy w-100">Importer</button>
+      </form>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <h2 class="h6 mb-3">Pièces ({{ documents.count }})</h2>
+      {% for doc in documents %}
+        <div class="d-flex justify-content-between align-items-center py-2 {% if not forloop.last %}border-bottom{% endif %}">
+          <div><a href="{{ doc.fichier.url }}" target="_blank"><i class="bi bi-file-earmark-text me-1"></i>{{ doc.nom }}</a><br>
+            <small class="text-muted">{{ doc.get_type_document_display }}</small></div>
+          {% if doc.contenu_extrait %}<span class="badge text-bg-success">Texte extrait</span>{% else %}<span class="badge text-bg-warning">Sans texte</span>{% endif %}
+        </div>
+      {% empty %}<p class="text-muted mb-0">Aucune pièce importée.</p>{% endfor %}
+    </div></div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card"><div class="card-body">
+      <h2 class="h5 mb-3">Résultat de l'analyse</h2>
+      {% if donnees %}
+      <p class="text-muted small">{{ donnees.audit.observations }}</p>
+      <ul class="nav nav-pills mb-3 flex-wrap" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#t-info">Informations</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#t-inc">Incohérences <span class="badge text-bg-warning">{{ donnees.incoherences|length }}</span></button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#t-audit">Audit</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#t-src">Sources <span class="badge text-bg-secondary">{{ donnees.sources_juridiques|length }}</span></button></li>
+      </ul>
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="t-info">
+          <dl class="row mb-0">
+            <dt class="col-sm-3">Personnes</dt><dd class="col-sm-9">{{ donnees.entites_extraites.personnes|join:", "|default:"—" }}</dd>
+            <dt class="col-sm-3">Dates</dt><dd class="col-sm-9">{{ donnees.entites_extraites.dates|join:", "|default:"—" }}</dd>
+            <dt class="col-sm-3">Lieux</dt><dd class="col-sm-9">{{ donnees.entites_extraites.lieux|join:", "|default:"—" }}</dd>
+            <dt class="col-sm-3">Montants</dt><dd class="col-sm-9">{{ donnees.entites_extraites.montants|join:", "|default:"—" }}</dd>
+            <dt class="col-sm-3">Faits</dt><dd class="col-sm-9"><ul class="ps-3 mb-0">{% for f in donnees.entites_extraites.faits %}<li>{{ f }}</li>{% empty %}—{% endfor %}</ul></dd>
+          </dl>
+        </div>
+        <div class="tab-pane fade" id="t-inc">
+          {% for inc in donnees.incoherences %}
+            <div class="mb-3"><strong>{{ inc.titre }}</strong> <span class="badge badge-grav-{{ inc.gravite }}">{{ inc.gravite }}</span>
+              <p class="mb-2">{{ inc.description }}</p>
+              {% for r in inc.references_documentaires %}<div class="excerpt mb-1"><strong>{{ r.document_nom }}</strong> — {{ r.page_ou_passage }}<br>« {{ r.extrait }} »</div>{% endfor %}
+            </div>
+          {% empty %}<p class="text-muted mb-0">Aucune incohérence détectée automatiquement. Cela ne dispense pas d'une relecture.</p>{% endfor %}
+        </div>
+        <div class="tab-pane fade" id="t-audit">
+          <div class="row g-3">
+            <div class="col-md-6"><h3 class="h6 text-success">Points favorables (salarié)</h3><ul class="ps-3">{% for x in donnees.audit.points_favorables_salarie %}<li>{{ x }}</li>{% empty %}<li class="text-muted">—</li>{% endfor %}</ul></div>
+            <div class="col-md-6"><h3 class="h6 text-danger">Points défavorables (salarié)</h3><ul class="ps-3">{% for x in donnees.audit.points_defavorables_salarie %}<li>{{ x }}</li>{% empty %}<li class="text-muted">—</li>{% endfor %}</ul></div>
+            <div class="col-md-6"><h3 class="h6">Risques et vigilances</h3><ul class="ps-3">{% for x in donnees.audit.risques %}<li>{{ x }}</li>{% empty %}<li class="text-muted">—</li>{% endfor %}</ul></div>
+            <div class="col-md-6"><h3 class="h6">Pièces manquantes</h3><ul class="ps-3">{% for x in donnees.audit.pieces_manquantes %}<li>{{ x }}</li>{% empty %}<li class="text-muted">—</li>{% endfor %}</ul></div>
+            <div class="col-12"><h3 class="h6">Pistes de vérification</h3><ul class="ps-3 mb-0">{% for x in donnees.audit.recommandations %}<li>{{ x }}</li>{% endfor %}</ul></div>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="t-src">
+          {% for s in donnees.sources_juridiques %}
+            <div class="mb-3"><strong>{{ s.titre }}{% if s.article %} — {{ s.article }}{% endif %}</strong><br>
+              <small class="text-muted">{{ s.reference }} · version : {{ s.version|default:"n/d" }} · vérifié le {{ s.date_verification|default:"n/d" }}</small>
+              <p class="mb-0 small">{{ s.contenu|truncatewords:50 }}</p></div>
+          {% empty %}<p class="text-muted mb-0">Aucun texte de la bibliothèque ne correspond. <a href="{% url 'analyses:ajouter_source' %}">Ajouter un texte juridique</a>, puis relancer l'analyse.</p>{% endfor %}
+        </div>
+      </div>
+      <p class="small text-muted mt-3 mb-0"><i class="bi bi-exclamation-triangle me-1"></i>Aide à l'analyse : toute conclusion nécessite une vérification humaine.</p>
+      {% else %}
+        <div class="text-center py-4 text-muted"><i class="bi bi-lightning-charge display-5"></i><p class="mt-2 mb-0">Importez vos pièces puis cliquez sur « Lancer l'analyse ».</p></div>
+      {% endif %}
+    </div></div>
+  </div>
+</div>
+{% endblock %}

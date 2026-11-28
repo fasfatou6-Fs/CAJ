@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titre %}Tableau de bord{% endblock %}
+{% block contenu %}
+<h1 class="h3 mb-3">Tableau de bord</h1>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-2"><div class="card text-center"><div class="card-body"><div class="stat">{{ nb_dossiers }}</div><small class="text-muted">Dossiers</small></div></div></div>
+  <div class="col-6 col-md-2"><div class="card text-center"><div class="card-body"><div class="stat">{{ nb_documents }}</div><small class="text-muted">Pièces</small></div></div></div>
+  <div class="col-6 col-md-2"><div class="card text-center"><div class="card-body"><div class="stat">{{ nb_analyses }}</div><small class="text-muted">Analyses</small></div></div></div>
+  <div class="col-6 col-md-2"><div class="card text-center border-warning"><div class="card-body"><div class="stat">{{ nb_incoh }}</div><small class="text-muted">Incohérences</small></div></div></div>
+  <div class="col-6 col-md-2"><div class="card text-center border-danger"><div class="card-body"><div class="stat">{{ nb_risques }}</div><small class="text-muted">Risques</small></div></div></div>
+  <div class="col-6 col-md-2"><div class="card text-center"><div class="card-body"><div class="stat">{{ nb_sources }}</div><small class="text-muted">Textes juridiques</small></div></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-md-6"><div class="card"><div class="card-body"><h2 class="h6">Dossiers par domaine</h2>
+    {% for lib, n in par_domaine %}<div class="d-flex justify-content-between"><span>{{ lib }}</span><strong>{{ n }}</strong></div>{% empty %}<p class="text-muted mb-0">Aucun dossier.</p>{% endfor %}
+  </div></div></div>
+  <div class="col-md-6"><div class="card"><div class="card-body"><h2 class="h6">Dossiers récents</h2>
+    {% for d in recents %}<a class="d-block" href="{% url 'dossiers:detail' d.pk %}">{{ d.titre }}</a>{% empty %}<p class="text-muted mb-0">Aucun dossier.</p>{% endfor %}
+  </div></div></div>
+</div>
+{% endblock %}

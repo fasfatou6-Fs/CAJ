@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titre %}Nouveau dossier{% endblock %}
+{% block contenu %}
+<div style="max-width:760px" class="mx-auto">
+<a href="{% url 'dossiers:liste' %}" class="btn btn-link ps-0 mb-2">&larr; Mes dossiers</a>
+<div class="card"><div class="card-body p-4">
+  <h1 class="h3 mb-3">Créer un dossier juridique</h1>
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    <div class="mb-3"><label class="form-label">Titre du dossier *</label><input type="text" name="titre" class="form-control" value="{{ titre|default:'' }}" placeholder="Ex. Litige de licenciement — M. Traoré" required></div>
+    <div class="mb-3"><label class="form-label">Domaine juridique</label>
+      <select name="domaine" class="form-select">{% for code, libelle in domaines %}<option value="{{ code }}" {% if domaine == code or not domaine and code == 'travail' %}selected{% endif %}>{{ libelle }}</option>{% endfor %}</select></div>
+    <div class="mb-3"><label class="form-label">Résumé / contexte</label><textarea name="resume" rows="3" class="form-control" placeholder="Contexte rapide de l'affaire…">{{ resume|default:'' }}</textarea></div>
+    <div class="mb-4"><label class="form-label">Pièces (PDF ou DOCX, sélection multiple)</label>
+      <input type="file" name="fichiers" class="form-control" accept=".pdf,.docx" multiple>
+      <div class="form-text">Le type de chaque pièce (contrat, lettre de licenciement, échanges) est reconnu automatiquement. 10 Mo maximum par fichier.</div></div>
+    <button class="btn btn-navy">Enregistrer le dossier</button>
+  </form>
+</div></div></div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{
+  "dossier_id": null,
+  "statut": "termine",
+  "documents": [],
+  "entites_extraites": {
+    "personnes": ["Amadou Traoré", "Faso Services SARL"],
+    "dates": ["15 janvier 2024", "10 novembre 2026"],
+    "lieux": ["Bamako"],
+    "montants": ["300 000 FCFA"],
+    "faits": [
+      "Embauche en CDI le 15 janvier 2024",
+      "Notification de licenciement avec effet immédiat le 10 novembre 2026"
+    ]
+  },
+  "incoherences": [
+    {
+      "titre": "Suppression du préavis contractuel",
+      "gravite": "elevee",
+      "description": "Le contrat prévoit 1 mois de préavis alors que la lettre impose un effet immédiat.",
+      "references_documentaires": []
+    }
+  ],
+  "sources_juridiques": [
+    {
+      "titre": "Code du travail de la République du Mali",
+      "juridiction": "Mali",
+      "reference": "Loi n°92-020 du 23 septembre 1992",
+      "article": "Article L.40",
+      "contenu": "Exemple de démonstration à vérifier avant usage.",
+      "url": "https://sgg-mali.ml",
+      "version": "À vérifier",
+      "date_verification": "2026-11-28"
+    }
+  ],
+  "audit": {
+    "observations": "Analyse de démonstration (données factices) : à valider par un professionnel du droit.",
+    "points_favorables_salarie": ["Préavis prévu au contrat"],
+    "points_defavorables_salarie": ["Motif écrit mentionné dans la lettre"],
+    "risques": ["Risque de licenciement abusif", "Indemnité de préavis due"],
+    "pieces_manquantes": ["Avertissements écrits antérieurs", "Certificat de travail"],
+    "recommandations": ["Vérifier les échanges écrits avant le licenciement"]
+  }
+}

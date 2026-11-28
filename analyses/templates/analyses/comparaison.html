@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titre %}Comparaison{% endblock %}
+{% block contenu %}
+<a href="{% url 'dossiers:detail' dossier.pk %}" class="btn btn-link ps-0">&larr; {{ dossier.titre }}</a>
+<h1 class="h3 mb-3">Comparaison des pièces</h1>
+{% if documents|length < 2 %}
+  <div class="alert alert-secondary">Importez au moins deux pièces pour les comparer.</div>
+{% else %}
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-5"><select name="a" class="form-select">{% for d in documents %}<option value="{{ d.pk }}" {% if d.pk == gauche.pk %}selected{% endif %}>{{ d.nom }}</option>{% endfor %}</select></div>
+  <div class="col-md-5"><select name="b" class="form-select">{% for d in documents %}<option value="{{ d.pk }}" {% if d.pk == droite.pk %}selected{% endif %}>{{ d.nom }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><button class="btn btn-navy w-100">Comparer</button></div>
+</form>
+<div class="row g-3 mb-4">
+  <div class="col-md-6"><div class="card h-100"><div class="card-header bg-white fw-semibold">{{ gauche.nom }} <span class="badge text-bg-secondary">{{ gauche.get_type_document_display }}</span></div>
+    <div class="card-body"><pre class="doc-text">{{ gauche.contenu_extrait|default:"Texte non extrait." }}</pre></div></div></div>
+  <div class="col-md-6"><div class="card h-100"><div class="card-header bg-white fw-semibold">{{ droite.nom }} <span class="badge text-bg-secondary">{{ droite.get_type_document_display }}</span></div>
+    <div class="card-body"><pre class="doc-text">{{ droite.contenu_extrait|default:"Texte non extrait." }}</pre></div></div></div>
+</div>
+{% endif %}
+<h2 class="h5">Incohérences détectées</h2>
+{% for inc in incoherences %}
+  <div class="card mb-3"><div class="card-body">
+    <h3 class="h6">{{ inc.titre }} <span class="badge badge-grav-{{ inc.gravite }}">{{ inc.gravite }}</span></h3>
+    <p>{{ inc.description }}</p>
+    {% for r in inc.references_documentaires %}<div class="excerpt mb-1"><strong>{{ r.document_nom }}</strong> — {{ r.page_ou_passage }}<br>« {{ r.extrait }} »</div>{% endfor %}
+  </div></div>
+{% empty %}<p class="text-muted">Aucune incohérence : lancez l'analyse depuis la page du dossier.</p>{% endfor %}
+{% endblock %}

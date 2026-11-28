@@ -1,0 +1,24 @@
+:root{--navy:#14213d;--navy2:#1f3160;--gold:#b8904f;--bg:#f5f6fa;--ink:#1d2433;--muted:#667085}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3,.brand-serif{font-family:'Playfair Display',Georgia,serif}
+.navbar-caj{background:var(--navy)}
+.navbar-caj .navbar-brand{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:.5px}
+.navbar-caj .nav-link{color:#cdd5ea}.navbar-caj .nav-link:hover,.navbar-caj .nav-link.active{color:#fff}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#fff}.btn-gold:hover{background:#a07a3d;border-color:#a07a3d;color:#fff}
+.btn-navy{background:var(--navy);border-color:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy2);color:#fff}
+.card{border:0;border-radius:14px;box-shadow:0 1px 3px rgba(20,33,61,.08),0 6px 18px rgba(20,33,61,.04)}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#2b4380 100%);color:#fff;border-radius:20px;padding:4rem 2rem;position:relative;overflow:hidden}
+.hero::after{content:"⚖";position:absolute;right:4%;top:-20px;font-size:16rem;opacity:.06}
+.hero h1{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:700;line-height:1.15}
+.hero .lead{color:#d8def0;max-width:640px}
+.feature-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#eef1fa;color:var(--navy2);font-size:1.4rem}
+.step-num{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.stat{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--navy);line-height:1}
+.dossier-item{transition:transform .12s,box-shadow .12s;text-decoration:none;color:inherit}
+.dossier-item:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(20,33,61,.12);color:inherit}
+.nav-pills .nav-link{color:var(--navy);border-radius:10px}.nav-pills .nav-link.active{background:var(--navy)}
+.badge-grav-elevee{background:#c0392b}.badge-grav-moyenne{background:#d98e04}
+.excerpt{border-left:3px solid var(--gold);background:#faf6ee;padding:.5rem .8rem;border-radius:0 8px 8px 0;font-size:.9rem}
+.doc-text{white-space:pre-wrap;font-size:.88rem;max-height:480px;overflow:auto;margin:0;font-family:inherit}
+footer.site{color:var(--muted);font-size:.85rem}
+.auth-card{max-width:440px;margin:2rem auto}

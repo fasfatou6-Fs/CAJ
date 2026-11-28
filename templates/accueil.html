@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block contenu %}
+<section class="hero mb-5">
+  <span class="badge text-bg-light mb-3">Droit malien · Prototype IA</span>
+  <h1 class="mb-3">Analysez vos dossiers juridiques en quelques minutes</h1>
+  <p class="lead mb-4">Importez vos pièces, laissez CAJ extraire les informations clés, comparer les documents, détecter les incohérences et retrouver les textes applicables — avec des sources toujours traçables.</p>
+  {% if user.is_authenticated %}
+    <a href="{% url 'dossiers:creer' %}" class="btn btn-gold btn-lg me-2"><i class="bi bi-plus-lg me-1"></i>Nouveau dossier</a>
+    <a href="{% url 'dossiers:liste' %}" class="btn btn-outline-light btn-lg">Mes dossiers</a>
+  {% else %}
+    <a href="{% url 'inscription' %}" class="btn btn-gold btn-lg me-2">Commencer gratuitement</a>
+    <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">Se connecter</a>
+  {% endif %}
+</section>
+
+{% if user.is_authenticated %}
+<section class="mb-5">
+  <div class="row g-3">
+    <div class="col-6 col-md-3"><div class="card h-100"><div class="card-body"><div class="stat">{{ nb_dossiers }}</div><small class="text-muted">dossier(s)</small></div></div></div>
+    <div class="col-6 col-md-3"><div class="card h-100"><div class="card-body"><div class="stat">{{ nb_pieces }}</div><small class="text-muted">pièce(s) importée(s)</small></div></div></div>
+    <div class="col-md-6"><div class="card h-100"><div class="card-body">
+      <h2 class="h6">Dossiers récents</h2>
+      {% for d in recents %}<a class="d-block" href="{% url 'dossiers:detail' d.pk %}">{{ d.titre }}</a>{% empty %}<span class="text-muted">Aucun dossier pour l'instant.</span>{% endfor %}
+    </div></div></div>
+  </div>
+</section>
+{% endif %}
+
+<section class="mb-5">
+  <h2 class="h3 text-center mb-4">Ce que CAJ fait pour vous</h2>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><div class="feature-icon mb-3"><i class="bi bi-cloud-arrow-up"></i></div><h3 class="h6">Import multi-pièces</h3><p class="text-muted mb-0">PDF et DOCX : contrats, lettres, échanges écrits… classés automatiquement par nature.</p></div></div></div>
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><div class="feature-icon mb-3"><i class="bi bi-search"></i></div><h3 class="h6">Extraction des informations</h3><p class="text-muted mb-0">Personnes, sociétés, dates, lieux, montants et faits marquants repérés dans le texte.</p></div></div></div>
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><div class="feature-icon mb-3"><i class="bi bi-columns-gap"></i></div><h3 class="h6">Comparaison des pièces</h3><p class="text-muted mb-0">Affichage côte à côte et détection des contradictions (préavis, salaire, dates…).</p></div></div></div>
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><div class="feature-icon mb-3"><i class="bi bi-journal-text"></i></div><h3 class="h6">Bibliothèque juridique</h3><p class="text-muted mb-0">Vos textes officiels (titre, article, source, version, date de vérification) et mise en relation avec le dossier.</p></div></div></div>
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><div class="feature-icon mb-3"><i class="bi bi-shield-exclamation"></i></div><h3 class="h6">Risques et pièces manquantes</h3><p class="text-muted mb-0">Points favorables et défavorables, vigilances, pistes de vérification.</p></div></div></div>
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><div class="feature-icon mb-3"><i class="bi bi-file-earmark-pdf"></i></div><h3 class="h6">Rapport d'audit PDF</h3><p class="text-muted mb-0">Une synthèse structurée et traçable, prête à être partagée.</p></div></div></div>
+  </div>
+</section>
+
+<section class="mb-5">
+  <h2 class="h3 text-center mb-4">Comment ça marche</h2>
+  <div class="row g-4">
+    <div class="col-md-3 d-flex gap-3"><div class="step-num">1</div><div><strong>Créez un dossier</strong><br><span class="text-muted small">Titre, domaine du droit, contexte.</span></div></div>
+    <div class="col-md-3 d-flex gap-3"><div class="step-num">2</div><div><strong>Importez les pièces</strong><br><span class="text-muted small">Le texte est extrait automatiquement.</span></div></div>
+    <div class="col-md-3 d-flex gap-3"><div class="step-num">3</div><div><strong>Lancez l'analyse</strong><br><span class="text-muted small">Informations, incohérences, risques.</span></div></div>
+    <div class="col-md-3 d-flex gap-3"><div class="step-num">4</div><div><strong>Générez le rapport</strong><br><span class="text-muted small">PDF avec les passages sources.</span></div></div>
+  </div>
+</section>
+
+<section class="card mb-3"><div class="card-body d-flex gap-3 align-items-start">
+  <i class="bi bi-info-circle fs-3" style="color:var(--gold)"></i>
+  <div><strong>Un outil d'aide, pas un juge.</strong> CAJ ne remplace ni l'expertise ni le jugement d'un professionnel du droit. Chaque résultat renvoie aux passages qui l'ont produit, et doit être vérifié.</div>
+</div></section>
+{% endblock %}
